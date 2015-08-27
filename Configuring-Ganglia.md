@@ -52,7 +52,7 @@ For special cases we might need to specify the exact SSH command line manually, 
     install_ssh_tunnel 'al-73' '*minerva -o StrictHostKeyChecking=no -L 8888:127.0.0.1:8649 user@minerva-101';
     ..."
 
-So here, besides localhost:27300 for cluster al-73, we also set up localhost:8888 to reach minerva's receiving gmond.
+So here, besides **localhost:27300** for cluster **al-73**, we also set up **localhost:8888** to reach **minerva**'s receiving gmond.
 
 Once we know which clusters we want to reach, and which host/port pairs to use to connect to them, we can install gmetad as follows:
 
@@ -63,6 +63,14 @@ Once we know which clusters we want to reach, and which host/port pairs to use t
     ..."
 
 The format of each argument is _'clustername host:port'_. Here we are monitoring 3 clusters: **al-73** (reachable via the previously set up SSH tunnel on localhost:27300), **minerva** (reachable via the manually-configured SSH tunnel on localhost:8888) and another one called **local** whose gmond is directly reachable without any tunnel, so we go directly to its port 8649.
+
+The above config results in the following lines in /etc/ganglia/gmetad.conf:
+
+    ...
+    data_source "al-73" localhost:27300
+    data_source "minerva" localhost:8888
+    data_source "local" local-gmond:8649
+    ...
 
 ## Ganglia web interface
 
