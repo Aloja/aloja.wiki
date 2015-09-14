@@ -86,6 +86,7 @@ Filter definition properties:
 * Beautifier: a function receiving a filter value, which returns the value to be displayed for the user into the HTML.
 * ParseFunction: a function to override the default behaviour of the filtering parser. Must return an array with the keys "whereClause" which will be appended to the filters where clause, and "currentChoice" with the current filter selected value.
 * GenerateChoices: a function which must return an array with all the possible options for this filter - used only in case of a select type -.
+* FilterGroup: the default filter group where it belongs (see below) 
 
 Filters types parser default behaviour:
 * select[one|Multiple]: a select HTML type where only one or several options can be selected respectively.
@@ -132,4 +133,42 @@ $this->buildFilters(array('bench' =>
    array('default' => array('terasort'),
          'type' => 'selectOne', 'label' => 'Benchmark:')));
 ```
-The above code will change the type and default value of the bench standard filter. The rest of the properties will remain as specified.
+The above code will change the type, label and default value of the bench standard filter. The rest of the properties will remain as specified on the standard configuration.
+
+# Filter group tabs
+On the displayed screens, filters are grouped into categories. There are some categories defined by default as well, and as it happens with filter those can be added or changed. This changes must be done after defining the filters.
+
+The default groups are:
+```php
+$this->filterGroups = array('basic' => array(
+                'label' => 'Basic filters',
+                'filters' => array('money','bench','bench_type','datasize','scale_factor','id_cluster','net','disk'),
+                'tabOpenDefault' => true),
+            'hardware' => array(
+                'label' => 'Hardware',
+                'filters' => array('datanodes','vm_size','vm_cores','vm_RAM','type','provider','vm_OS'),
+                'tabOpenDefault' => false),
+            'hadoop' => array(
+                'label' => 'Hadoop',
+                'filters' => array('maps','comp','replication','blk_size','iosf','iofilebuf','hadoop_version'),
+                'tabOpenDefault' => false),
+            'advanced' => array(
+                'label' => 'Advanced filters',
+                'filters' => array('valid','filter','prepares','perf_details','datefrom','dateto','minexetime','maxexetime'),
+                'tabOpenDefault' => false
+            )
+        );
+```
+
+The properties descriptions are:
+* Label: the label name for the grouping, displayed on the rendered screen
+* Filters: the array with the filter names to be included in. It allows the special name "emptySpace" when a blank filter (nothing displayed, but occupies a matrix element) is rendered. 
+* TabOpenDefault: if the filter group should be extended (fully visible) by default or not.
+
+The filters groups are rendered in a 2 cols matrix, with as many rows as needed.
+
+It is possible to add / change groups, changing the filterGroup name on the filter definition and then adding the group description, as in the following example:
+```php
+$this->buildFilterGroups(array('MLearning' => array('label' => 'Machine Learning', 'tabOpenDefault' => true, 'filters' => array('learn','umodel'))));
+```
+
