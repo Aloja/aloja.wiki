@@ -182,4 +182,4 @@ The field sare:
 * short_name: short name of the preset, to be displayed on the presets selector.
 * description: description of what the preset filters.
 
-The presets are not only to change filter default values, but also to help the user set up some filters achieving a specific effect, i.e, changing to executions with SSD disks only.
+The presets are not only to change filter default values, but also to help the user set up some filters achieving a specific effect, for instance, changing to executions with SSD disks only.
