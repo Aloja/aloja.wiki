@@ -92,3 +92,44 @@ Filters types parser default behaviour:
 * checkbox[Negate]: a checkbox, when checked it matches with the database field. If it is negated it does the logical not to match it.
 * input[Number|Date]: matches with greater/less or equal than the given number or date
 * inputText: matches with the same value as given
+
+# Adding or changing filters in given screen
+To add new filters in a single screen it is only required to add the definitions, giving the array with the filters definitions - using the same format as above - to the `buildFilters()` function. Here is a sample code:
+```php
+$this->buildFilters(array('learn' => array(
+                                'type' => 'selectOne',
+                                'default' => array('regtree'),
+                                'label' => 'Learning method: ',
+                                'generateChoices' => function() {
+                                        return array('regtree','nneighbours','nnet','polyreg');
+                                },
+                                'beautifier' => function($value) {
+                                        $labels = array('regtree' => 'Regression Tree','nneighbours' => 'k-NN',
+                                                'nnet' => 'NNets','polyreg' => 'PolyReg-3');
+                                        return $labels[$value];
+                                },
+                                'parseFunction' => function() {
+                                        $choice = isset($_GET['learn']) ? $_GET['learn'] : array('regtree');
+                                        return array('whereClause' => '', 'currentChoice' => $choice);
+                                },
+                                'filterGroup' => 'MLearning'
+                        ), 'umodel' => array(
+                                'type' => 'checkbox',
+                                'default' => 1,
+                                'label' => 'Unrestricted to new values',
+                                'parseFunction' => function() {
+                                        $choice = (isset($_GET['submit']) && !isset($_GET['umodel'])) ? 0 : 1;
+                                        return array('whereClause' => '', 'currentChoice' => $choice);
+                                },
+                                'filterGroup' => 'MLearning')
+                        ));
+```
+The above code will automatically add two new filters into the displayed screen.
+
+It is as well possible to change default properties values in a standard filter. Here is an example:
+```php
+$this->buildFilters(array('bench' =>
+   array('default' => array('terasort'),
+         'type' => 'selectOne', 'label' => 'Benchmark:')));
+```
+The above code will change the type and default value of the bench standard filter. The rest of the properties will remain as specified.
