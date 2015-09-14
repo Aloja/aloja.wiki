@@ -1,11 +1,11 @@
-# Invoking filters
+## Invoking filters
 The abstract controller, inherited by all controllers, has the method `buildFilters()` which automatically construct the filters and the where clause to filter in queries.
 
 If new filters are required for only one page, the array of options can be given as a parameter in the function, following the same format as the filters configuration (see below).
 
 The filters are stored into the filters object in the `AbstractController`, from where the different methods can be accessed.
 
-# Filters configuration
+## Filters configuration
 The filters default configuration can be found into the object `Filters\Filters.php`, into the private array filters.
 The configuration consists of an array of filters with its definition into an array. Each definition is a key-value array with its definition property and its value.
 Here is a sample array:
@@ -94,7 +94,7 @@ Filters types parser default behaviour:
 * input[Number|Date]: matches with greater/less or equal than the given number or date
 * inputText: matches with the same value as given
 
-# Adding or changing filters in given screen
+## Adding or changing filters in given screen
 To add new filters in a single screen it is only required to add the definitions, giving the array with the filters definitions - using the same format as above - to the `buildFilters()` function. Here is a sample code:
 ```php
 $this->buildFilters(array('learn' => array(
@@ -135,7 +135,7 @@ $this->buildFilters(array('bench' =>
 ```
 The above code will change the type, label and default value of the bench standard filter. The rest of the properties will remain as specified on the standard configuration.
 
-# Filter group tabs
+## Filter group tabs
 On the displayed screens, filters are grouped into categories. There are some categories defined by default as well, and as it happens with filter those can be added or changed. This changes must be done after defining the filters.
 
 The default groups are:
@@ -171,4 +171,15 @@ It is possible to add / change groups, changing the filterGroup name on the filt
 ```php
 $this->buildFilterGroups(array('MLearning' => array('label' => 'Machine Learning', 'tabOpenDefault' => true, 'filters' => array('learn','umodel'))));
 ```
+## Filters presets
+Before parsing the filters, the filter building also reads filters presets than can be saved per screen, and changes the filters given values if the user hasn't changed the filter values - it is the first time that visits the page - and the screen has a default filtering.
+This presets must be introduced directly into the database, in the table filter_presets.
+The field sare:
+* id_preset: a unique identifier as primary key
+* selected_tool: the name of the screen where this preset belongs.
+* URL: the URL with the filter values on its parameters, this is done like this to use a compressed definition of the filters to be changed.
+* default_preset: whether this definition is the default one of the screen or not.
+* short_name: short name of the preset, to be displayed on the presets selector.
+* description: description of what the preset filters.
 
+The presets are not only to change filter default values, but also to help the user set up some filters achieving a specific effect, i.e, changing to executions with SSD disks only.
