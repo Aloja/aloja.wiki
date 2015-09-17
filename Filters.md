@@ -81,12 +81,13 @@ Filter definition properties:
 * Type: selectOne, selectMultiple, checkbox, checkboxNegate, inputNumber[lt|gt], inputDate[lt|gt], inputText
 * Label: the label to be displayed into the HTML rendering
 * Default: the default value
-* Field: the database field to be matched with
-* Table: the database table to which its field will be matched with.
-* Beautifier: a function receiving a filter value, which returns the value to be displayed for the user into the HTML.
-* ParseFunction: a function to override the default behaviour of the filtering parser. Must return an array with the keys "whereClause" which will be appended to the filters where clause, and "currentChoice" with the current filter selected value.
-* GenerateChoices: a function which must return an array with all the possible options for this filter - used only in case of a select type -.
-* FilterGroup: the default filter group where it belongs (see below) 
+* field: the database field to be matched with
+* table: the database table to which its field will be matched with.
+* beautifier: a function receiving a filter value, which returns the value to be displayed for the user into the HTML.
+* parseFunction: a function to override the default behaviour of the filtering parser. Must return an array with the keys "whereClause" which will be appended to the filters where clause, and "currentChoice" with the current filter selected value.
+* generateChoices: a function which must return an array with all the possible options for this filter - used only in case of a select type -.
+* filterGroup: the default filter group where it belongs (see below)
+* htmlAttributes: an array with the different html attributes that will be added to the generated HTML entity on page rendering. Note that you must be aware of which kind of html entity is generated for each filter type (input, select...) so it works properly.
 
 Filters types parser default behaviour:
 * select[one|Multiple]: a select HTML type where only one or several options can be selected respectively.
