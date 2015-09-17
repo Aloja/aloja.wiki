@@ -78,9 +78,9 @@ All definitions must have the following properties:
 Additional properties can be defined to override the default behaviour. It is possible to give different values on the default filters by passing the array with the property change on the `buildFilters()` function.
 
 Filter definition properties:
-* Type: selectOne, selectMultiple, checkbox, checkboxNegate, inputNumber[lt|gt], inputDate[lt|gt], inputText
-* Label: the label to be displayed into the HTML rendering
-* Default: the default value
+* type: selectOne, selectMultiple, checkbox, checkboxNegate, inputNumber[lt|gt], inputDate[lt|gt], inputText
+* label: the label to be displayed into the HTML rendering
+* default: the default value
 * field: the database field to be matched with
 * table: the database table to which its field will be matched with.
 * beautifier: a function receiving a filter value, which returns the value to be displayed for the user into the HTML.
