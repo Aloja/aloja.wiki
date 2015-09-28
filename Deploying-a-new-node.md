@@ -1,0 +1,1 @@
+Here we'll see how to deploy a single node using aloja.
