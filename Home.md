@@ -1,4 +1,4 @@
-Welcome to the aloja wiki!
+Welcome to the ALOJA documentation WIKI
 
 For help on single-node deployment, see [Deploying a single node](Deploying-a-single-node)
 
