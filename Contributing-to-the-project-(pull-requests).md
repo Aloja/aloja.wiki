@@ -3,11 +3,15 @@
 ### Forking the aloja repo from github
 
 `https://github.com/npoggi/aloja#fork-destination-box`
+
 `git clone https://github.com/YOUR_USER/aloja.git && cd aloja`
+
 `git remote add upstream https://github.com/Aloja/aloja.git`
 
 ### Syncing the repo
+
 `git fetch upstream`
+
 `git merge upstream/master`
 
 ### Commit your files, 
