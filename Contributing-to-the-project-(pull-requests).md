@@ -11,9 +11,10 @@
 `git merge upstream/master`
 
 ### Commit your files, 
-#### for the message use "COMPONENT: Summary"
 
 **Note:** as a norm, you should commit just one thing per commit, not group many different things in one.  So we can cherry pick commits and that messages really represent the change in the files
+
+for the message use "COMPONENT: Summary"
 
 `git commit -m "WEB: Adding a missing period at the end of the README.md file" README.md`
 
