@@ -21,7 +21,7 @@ for the message use "COMPONENT: Summary"
 ### Contributing your changes 
 `git push origin master`
 
-To issue a "pull request" you can either use the github web interface:
+To issue a "pull request" you can either use the github web interface (https://help.github.com/articles/using-pull-requests):
 `https://github.com/YOUR_USER/aloja/pulls`
 
 Or directly with the hub command (More at: https://hub.github.com/)
