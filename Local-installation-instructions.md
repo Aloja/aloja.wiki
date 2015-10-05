@@ -38,5 +38,12 @@ To reinstall or check for errors such as missing kernel headers (it will tell yo
 
 ## MacOS
 
+In MacOS, you need to manually enable the HOST_ONLY NETWORKING from the VirtualBox GUI
+
+In case of problems, first try restarting VirtualBox
+
+`sudo /Library/Application\ Support/VirtualBox/LaunchDaemons/VirtualBoxStartup.sh restart`
 
 ## Windows
+
+In Windows you need to manually enable the HOST_ONLY NETWORKING from the VirtualBox GUI
